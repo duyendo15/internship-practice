@@ -1,4 +1,5 @@
 import TaskCard from './TaskCard';
+import Card from './Card';
 
 const task1 = {
   title: 'Học React Props',
@@ -59,6 +60,9 @@ function TaskBoard() {
         tags={task3.tags}
         status={task3.status}
       />
+      <Card>
+        <h3>Ghi chú</h3>
+      </Card>
     </div>
   );
 }
