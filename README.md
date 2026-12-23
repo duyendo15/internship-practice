@@ -57,3 +57,9 @@ Create a `TaskCard` component using props to display task information. Render 3 
 **Task:** Create a `TaskForm` with a controlled input, a live preview and a character counter.
 
 **Files:** `TaskForm.tsx`, `TaskBoard.tsx`
+
+#### 8. React Forms Submit
+
+**Task:** Submit the form to add a new task to the list. Empty titles are not allowed.
+
+**Files:** `TaskForm.tsx`, `TaskBoard.tsx`, `TaskCard.tsx`

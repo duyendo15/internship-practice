@@ -1,7 +1,7 @@
 import TaskCard from './TaskCard';
 import Card from './Card';
 import TaskForm from './TaskForm';
-
+import { useState } from 'react';
 const task1 = {
   id: 1,
   title: 'Học React Props',
@@ -49,16 +49,29 @@ const task4 = {
   status: 'Chưa làm',
 };
 
-const tasks = [task1, task2, task3, task4];
+const initialTasks = [task1, task2, task3, task4];
 function TaskBoard() {
+  const [tasks, setTasks] = useState(initialTasks);
+  const handleAdd = (title: string) => {
+    const newTask = {
+      id: Date.now(),
+      title: title,
+      estimateHours: 1,
+      assignee: { name: 'Mdien', role: 'Intern' },
+      tags: ['new'],
+      status: 'Chưa làm',
+    };
+    setTasks([...tasks, newTask]);
+  };
+
   return (
     <div>
       <h1>Danh sách công việc</h1>
-      <TaskForm />
+      <TaskForm onAdd={handleAdd} />
+
       {tasks.map((task) => (
         <TaskCard
           key={task.id}
-          id={task.id}
           title={task.title}
           estimateHours={task.estimateHours}
           assignee={task.assignee}
@@ -66,8 +79,10 @@ function TaskBoard() {
           status={task.status}
         />
       ))}
+
       <Card>
         <h3>Ghi chú</h3>
+        <p>Nhớ push code sau mỗi bài.</p>
       </Card>
     </div>
   );

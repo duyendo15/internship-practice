@@ -1,10 +1,19 @@
 import { useState } from 'react';
-
-function TaskForm() {
+type TaskFormProps = {
+  onAdd: (title: string) => void;
+};
+function TaskForm({ onAdd }: TaskFormProps) {
   const [title, setTitle] = useState('');
 
   return (
-    <form>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (title.trim() === '') return;
+        onAdd(title);
+        setTitle('');
+      }}
+    >
       <label>
         Tên công việc:
         <input
@@ -15,6 +24,7 @@ function TaskForm() {
           }}
         />
       </label>
+      <button type="submit">Thêm</button>
       <p>Xem trước: {title ? title : 'Chưa nhập tên'}</p>
       <p>Số ký tự: {title.length}</p>
     </form>
