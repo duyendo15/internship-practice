@@ -1,5 +1,6 @@
 import TaskCard from './TaskCard';
 import Card from './Card';
+import TaskForm from './TaskForm';
 
 const task1 = {
   id: 1,
@@ -53,7 +54,7 @@ function TaskBoard() {
   return (
     <div>
       <h1>Danh sách công việc</h1>
-
+      <TaskForm />
       {tasks.map((task) => (
         <TaskCard
           key={task.id}

@@ -51,3 +51,9 @@ Create a `TaskCard` component using props to display task information. Render 3 
 **Task:** Store tasks in an array and render them with `map` and a unique `key`.
 
 **Files:** `TaskBoard.tsx`, `TaskCard.tsx`
+
+#### 7. React Forms
+
+**Task:** Create a `TaskForm` with a controlled input, a live preview and a character counter.
+
+**Files:** `TaskForm.tsx`, `TaskBoard.tsx`
