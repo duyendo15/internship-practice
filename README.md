@@ -39,3 +39,9 @@ Create a `TaskCard` component using props to display task information. Render 3 
 **Task:** Add two buttons to `TaskCard`. "Xem chi tiết" shows the task details, and "Hoàn thành" shows a done message with the task title.
 
 **Files:** `TaskCard.tsx`
+
+#### 5. React Conditionals
+
+**Task:** Use `useState` and conditional rendering so a task can be marked as done. Tasks of 3 hours or more show an extra label.
+
+**Files:** `TaskCard.tsx`

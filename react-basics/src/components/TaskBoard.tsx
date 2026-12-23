@@ -9,7 +9,7 @@ const task1 = {
     role: 'Intern',
   },
   tags: ['react', 'props'],
-  status: 'Đang làm ',
+  status: 'Đang làm',
 };
 
 const task2 = {
@@ -30,7 +30,7 @@ const task3 = {
     role: 'Mentor',
   },
   tags: ['review', 'git'],
-  status: 'Hoàn thành  ',
+  status: 'Hoàn thành',
 };
 
 function TaskBoard() {

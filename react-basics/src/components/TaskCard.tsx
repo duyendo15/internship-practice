@@ -1,5 +1,5 @@
 import Card from './Card';
-
+import { useState } from 'react';
 type TaskCardProps = {
   title: string;
   estimateHours: number;
@@ -10,7 +10,7 @@ type TaskCardProps = {
   tags: string[];
   status?: string;
 };
-
+const DONE_STATUS = 'Hoàn thành';
 function TaskCard({
   title,
   estimateHours,
@@ -19,14 +19,15 @@ function TaskCard({
   status = 'Chưa làm',
 }: TaskCardProps) {
   const { name, role } = assignee;
+  const [currentStatus, setCurrentStatus] = useState(status);
+  const isLongTask = estimateHours >= 3;
   const handleDetail = () => {
     alert(`${title} - ${estimateHours} giờ`);
   };
 
-  const handleDone = (taskTitle: string) => {
-    alert(`Đã xong: ${taskTitle}`);
+  const handleDone = () => {
+    setCurrentStatus(DONE_STATUS);
   };
-
   return (
     <Card>
       <h3>{title}</h3>
@@ -37,9 +38,15 @@ function TaskCard({
       <p>
         Nhãn: {tags[0]}, {tags[1]}
       </p>
-      <p>Trạng thái: {status}</p>
+      <p>Trạng thái: {currentStatus}</p>
       <button onClick={handleDetail}>Xem chi tiết</button>
-      <button onClick={() => handleDone(title)}>Hoàn thành</button>
+      {currentStatus === DONE_STATUS ? (
+        <span>Đã xong</span>
+      ) : (
+        <button onClick={handleDone}>Hoàn thành</button>
+      )}
+
+      {isLongTask && <p>Việc dài</p>}
     </Card>
   );
 }
