@@ -1,3 +1,5 @@
+import Card from './Card';
+
 type TaskCardProps = {
   title: string;
   estimateHours: number;
@@ -17,8 +19,16 @@ function TaskCard({
   status = 'Chưa làm',
 }: TaskCardProps) {
   const { name, role } = assignee;
+  const handleDetail = () => {
+    alert(`${title} - ${estimateHours} giờ`);
+  };
+
+  const handleDone = (taskTitle: string) => {
+    alert(`Đã xong: ${taskTitle}`);
+  };
+
   return (
-    <div>
+    <Card>
       <h3>{title}</h3>
       <p>Số giờ: {estimateHours}</p>
       <p>
@@ -28,7 +38,9 @@ function TaskCard({
         Nhãn: {tags[0]}, {tags[1]}
       </p>
       <p>Trạng thái: {status}</p>
-    </div>
+      <button onClick={handleDetail}>Xem chi tiết</button>
+      <button onClick={() => handleDone(title)}>Hoàn thành</button>
+    </Card>
   );
 }
 

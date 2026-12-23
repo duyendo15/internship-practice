@@ -27,3 +27,15 @@ Create a `TaskCard` component using props to display task information. Render 3 
 **Task:** Refactor `TaskCard` to use destructuring and add a `status` prop with a default value.
 
 **Files:** `TaskCard.tsx`, `TaskBoard.tsx`
+
+#### 3. Props Children
+
+**Task:** Create a reusable `Card` component that wraps any content using `children`.
+
+**Files:** `Card.tsx`, `TaskCard.tsx`, `TaskBoard.tsx`
+
+#### 4. React Events
+
+**Task:** Add two buttons to `TaskCard`. "Xem chi tiết" shows the task details, and "Hoàn thành" shows a done message with the task title.
+
+**Files:** `TaskCard.tsx`
