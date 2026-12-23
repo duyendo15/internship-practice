@@ -1,20 +1,23 @@
 # internship-practice
 
-Practical exercises for a Web Developer internship
+This repository contains my practice exercises during my Web Developer internship.
 
-# React Basics
+## React Basics
 
 Practice exercises while learning React with TypeScript.
 
-## How to run
+### How to run
 
+```bash
+cd react-basics
 npm install
 npm run dev
+```
 
-## Exercises
+### Exercises
 
-### 1. React Props
+#### 1. React Props
 
-**Task:** Build a `TaskCard` component that receives data through props, and render 3 cards inside `TaskBoard`.
+Create a `TaskCard` component using props to display task information. Render 3 task cards inside `TaskBoard`.
 
-**Files:** `src/components/TaskCard.tsx`, `src/components/TaskBoard.tsx`
+**Files:** `TaskCard.tsx`, `TaskBoard.tsx` in `react-basics/src/components`
