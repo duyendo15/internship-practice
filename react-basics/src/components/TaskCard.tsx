@@ -6,19 +6,28 @@ type TaskCardProps = {
     role: string;
   };
   tags: string[];
+  status?: string;
 };
 
-function TaskCard(props: TaskCardProps) {
+function TaskCard({
+  title,
+  estimateHours,
+  assignee,
+  tags,
+  status = 'Chưa làm',
+}: TaskCardProps) {
+  const { name, role } = assignee;
   return (
     <div>
-      <h3>{props.title}</h3>
-      <p>Số giờ: {props.estimateHours}</p>
+      <h3>{title}</h3>
+      <p>Số giờ: {estimateHours}</p>
       <p>
-        Người làm: {props.assignee.name} ({props.assignee.role})
+        Người làm: {name} ({role})
       </p>
       <p>
-        Nhãn: {props.tags[0]}, {props.tags[1]}
+        Nhãn: {tags[0]}, {tags[1]}
       </p>
+      <p>Trạng thái: {status}</p>
     </div>
   );
 }

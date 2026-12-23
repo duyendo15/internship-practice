@@ -8,6 +8,7 @@ const task1 = {
     role: 'Intern',
   },
   tags: ['react', 'props'],
+  status: 'Đang làm ',
 };
 
 const task2 = {
@@ -28,6 +29,7 @@ const task3 = {
     role: 'Mentor',
   },
   tags: ['review', 'git'],
+  status: 'Hoàn thành  ',
 };
 
 function TaskBoard() {
@@ -40,6 +42,7 @@ function TaskBoard() {
         estimateHours={task1.estimateHours}
         assignee={task1.assignee}
         tags={task1.tags}
+        status={task1.status}
       />
 
       <TaskCard
@@ -54,6 +57,7 @@ function TaskBoard() {
         estimateHours={task3.estimateHours}
         assignee={task3.assignee}
         tags={task3.tags}
+        status={task3.status}
       />
     </div>
   );
