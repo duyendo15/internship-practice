@@ -1,6 +1,7 @@
 import Card from './Card';
 import { useState } from 'react';
 type TaskCardProps = {
+  id: number;
   title: string;
   estimateHours: number;
   assignee: {
@@ -12,6 +13,7 @@ type TaskCardProps = {
 };
 const DONE_STATUS = 'Hoàn thành';
 function TaskCard({
+  id,
   title,
   estimateHours,
   assignee,
@@ -31,12 +33,16 @@ function TaskCard({
   return (
     <Card>
       <h3>{title}</h3>
+      <p>Mã số: {id}</p>
       <p>Số giờ: {estimateHours}</p>
       <p>
         Người làm: {name} ({role})
       </p>
       <p>
-        Nhãn: {tags[0]}, {tags[1]}
+        Nhãn:
+        {tags.map((tag) => (
+          <span key={tag}>{tag}</span>
+        ))}
       </p>
       <p>Trạng thái: {currentStatus}</p>
       <button onClick={handleDetail}>Xem chi tiết</button>

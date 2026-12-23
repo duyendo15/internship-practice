@@ -45,3 +45,9 @@ Create a `TaskCard` component using props to display task information. Render 3 
 **Task:** Use `useState` and conditional rendering so a task can be marked as done. Tasks of 3 hours or more show an extra label.
 
 **Files:** `TaskCard.tsx`
+
+#### 6. React Lists
+
+**Task:** Store tasks in an array and render them with `map` and a unique `key`.
+
+**Files:** `TaskBoard.tsx`, `TaskCard.tsx`
